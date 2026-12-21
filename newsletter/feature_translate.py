@@ -140,7 +140,7 @@ ALL_FLANGS = [
 - 가나를 쓰세요. 중국어 문장처럼 한자만으로 쓰지 마세요.""",
           quotes_to_parens, _script_ja,
           {"for_you": "✈️ 旅行者へ", "phrase": "🗣 今日の韓国語ひとこと", "meaning": "意味", "usage": "こんな時に", "read": "元の記事を見る",
-           "sources": "出典", "brand": "今週の韓国", "sender": "今週の韓国 編集部", "switch": "日本語",
+           "sources": "出典", "brand": "今週の韓国", "sender": "今週の韓国 編集部", "switch": "日本語", "archive": "バックナンバー",
            "font": "'Noto Sans JP','Hiragino Sans','Yu Gothic','Meiryo'"}),
     FLang("zh-TW", "zh-Hant-TW", "대만 번체 중국어 (zh-Hant-TW)",
           """- 대만 표준 어휘(資訊·網路·捷運/地鐵·計程車·品質·影片). 중국 본토식 어휘와 간체자는 쓰지 마세요.
@@ -148,7 +148,7 @@ ALL_FLANGS = [
 - 자연스러운 대만 구어체(喔、呢 정도는 괜찮음).""",
           to_taiwan, _script_tw,
           {"for_you": "✈️ 給旅人", "phrase": "🗣 今日一句韓語", "meaning": "意思", "usage": "什麼時候用", "read": "閱讀原文",
-           "sources": "資料來源", "brand": "本週・韓國", "sender": "本週・韓國 編輯部", "switch": "繁體中文",
+           "sources": "資料來源", "brand": "本週・韓國", "sender": "本週・韓國 編輯部", "switch": "繁體中文", "archive": "往期",
            "font": "'Noto Sans TC','PingFang TC','Microsoft JhengHei'"}),
     FLang("zh-CN", "zh-Hans-CN", "중국 대륙 간체 중국어 (zh-Hans-CN)",
           """- 중국 대륙 표준 간체와 어휘(地铁·出租车·网络·视频·质量). 번체자와 대만식 어휘(捷運·計程車)는 쓰지 마세요.
@@ -156,7 +156,7 @@ ALL_FLANGS = [
 - 자연스럽고 친근한 구어체.""",
           to_simplified, _script_cn,
           {"for_you": "✈️ 给旅行者", "phrase": "🗣 今日一句韩语", "meaning": "意思", "usage": "什么时候用", "read": "阅读原文",
-           "sources": "资料来源", "brand": "本周・韩国", "sender": "本周・韩国 编辑部", "switch": "简体中文",
+           "sources": "资料来源", "brand": "本周・韩国", "sender": "本周・韩国 编辑部", "switch": "简体中文", "archive": "往期",
            "font": "'Noto Sans SC','PingFang SC','Microsoft YaHei'"}),
 ]
 

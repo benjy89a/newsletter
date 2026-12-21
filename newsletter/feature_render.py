@@ -40,7 +40,7 @@ SMALL = f"font-size:13px;line-height:1.7;color:{MUTED};font-family:{FONT}"
 
 # 화면 문구. 번역판은 feature_translate.FLANGS의 ui를 넘긴다
 KO_UI = {"for_you": "✈️ 여행자에게", "phrase": "🗣 오늘의 한국어 한마디", "meaning": "뜻", "usage": "이럴 때 써요", "read": "원문 보기",
-         "sources": "출처", "brand": "이번 주, 한국", "sender": "이번 주, 한국 편집팀", "switch": "한국어"}
+         "sources": "출처", "brand": "이번 주, 한국", "sender": "이번 주, 한국 편집팀", "switch": "한국어", "archive": "지난 호"}
 
 
 def _row(inner: str, slot: str, pad: str = "0 28px") -> str:
