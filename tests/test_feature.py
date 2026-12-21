@@ -306,3 +306,15 @@ def test_rewrite_prompt_lists_only_issues_to_fix():
     write = Script([d, draft()])
     run_feature(NOW, deps(write))
     assert "999" in write.seen[1] and "형광펜" not in write.seen[1].split("[코드 검사가 찾은 문제")[1]
+
+
+# ── 시각 표기: 원문 20:00 ↔ 글 '오후 8시'는 같은 숫자로 본다
+def test_clock_formats_are_not_unsupported_numbers():
+    from newsletter.feature import Lineup, Section, draft_issues
+    c = event(0).model_copy(update={"summary": "공연은 20:00, 마지막 회차는 오후 9시에 시작해요. " + "가" * 300})
+    th = Lineup(sections=[Section(candidate=c)])
+    d = draft(n=1)
+    d.sections[0].paragraphs[0] = "==공연==은 오후 8시와 21시에 시작해요. " + "밤" * 150
+    assert not any("없는 숫자" in x for x in draft_issues(d, th))
+    d.sections[0].paragraphs[0] = "==공연==은 오후 7시에 시작해요. " + "밤" * 150         # 원문에 없는 시각은 그대로 잡는다
+    assert any("없는 숫자 ['7']" in x for x in draft_issues(d, th))

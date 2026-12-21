@@ -281,6 +281,24 @@ def _nums(text: str) -> set[str]:
     return {(n.replace(",", "").lstrip("0") or "0") for n in _NUM.findall(text)}
 
 
+_CLOCK = re.compile(r"(?<![\d.])(\d{1,2})(?::\d{2}|\s*시)")       # 20:00, 20시, 8시
+_PM = re.compile(r"(오후|저녁|밤)\s*(\d{1,2})\s*시")                # 오후 8시
+
+
+def _evidence_nums(text: str) -> set[str]:
+    """근거 숫자 + 같은 시각의 다른 표기. 원문 20:00을 '오후 8시'로, '오후 8시'를 '20시'로 써도 근거 있는 숫자로 본다."""
+    out = _nums(text)
+    for m in _CLOCK.finditer(text):
+        h = int(m.group(1))
+        if 13 <= h <= 24:
+            out.add(str(h - 12))
+    for m in _PM.finditer(text):
+        h = int(m.group(2))
+        if 1 <= h <= 11:
+            out.add(str(h + 12))
+    return out
+
+
 def _period(c: Candidate) -> str:
     if not c.start:
         return ""
@@ -307,7 +325,7 @@ def draft_issues(draft: FeatureDraft, th: Lineup) -> list[str]:
     if not draft.intro or "?" not in draft.intro[0]:
         out.append("intro 첫 문단에 질문이 없음")
     all_ev = " ".join(_evidence(sec.candidate) for sec in th.sections)
-    shared = _nums(all_ev) | {str(len(th.sections))}
+    shared = _evidence_nums(all_ev) | {str(len(th.sections))}
     for i, (sd, sec) in enumerate(zip(draft.sections, th.sections)):
         name = f"section[{i}] '{sd.heading[:20]}'"
         if not 2 <= len(sd.paragraphs) <= 3:
@@ -323,7 +341,7 @@ def draft_issues(draft: FeatureDraft, th: Lineup) -> list[str]:
         elif len(sd.for_you) > FOR_YOU_MAX:
             out.append(f"{name}: '여행자에게' {len(sd.for_you)}자 (최대 {FOR_YOU_MAX}자)")
         text = " ".join([sd.heading, *sd.paragraphs, sd.for_you])
-        extra = sorted(_nums(text) - _nums(_evidence(sec.candidate)), key=lambda x: (len(x), x))
+        extra = sorted(_nums(text) - _evidence_nums(_evidence(sec.candidate)), key=lambda x: (len(x), x))
         if extra:
             out.append(f"{name}: 재료 원문에 없는 숫자 {extra}")
         stations = unsupported_stations(text, sec.candidate)
