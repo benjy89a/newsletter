@@ -18,6 +18,7 @@ START ─┬─▶ collect ─▶ materials ─▶ choose ─┬─(재료 3건 
   소제목끼리 잇는 문장·공통 주제는 쓰지 않는다. 사진·원문 링크·장소·기간은 코드가 재료에서 붙인다(FeatureLetter).
   소제목마다 '여행자에게' 한 줄(for_you)을 함께 쓴다: 이 곳이 독자의 여행 일정에 어떤 의미인지(같은 호출, LLM 추가 없음).
   코드 검사(draft_issues): 소제목 수, 첫 질문, 문단 수, 분량, 형광펜, 여행자에게 한 줄, 근거 없는 숫자·역, 말투, 한마디.
+  형식만의 문제(형광펜, COSMETIC)는 기록만 하고 다시 쓰기를 부르지 않는다. 글 전체를 다시 써도 잘 고쳐지지 않아 호출만 늘었다.
   문제가 남으면 앞선 초안과 문제 목록을 주고 다시 쓰게 한다(최대 2회). 그래도 남은 문제는 기록으로 남긴다.
 - judge: 쓴 모델과 다른 모델(judge 역할)이 소제목마다 재료 원문과 대조해 통과/탈락을 한 번에 판정한다. 고치지 않는다.
   탈락한 소제목은 rewrite가 문제 구절을 알려 주고 그 소제목만 다시 쓴다(1번). 다시 판정해도 떨어지면 버린다.
@@ -263,6 +264,14 @@ def choose_materials(mats: list[Candidate], today: date) -> tuple[list[Section],
 
 
 # ── 글 초안: 조립과 코드 검사
+COSMETIC = ("형광펜",)      # 기록만 하는 형식 문제. 이것만 남으면 다시 쓰지 않는다
+
+
+def must_fix(issues: list[str]) -> list[str]:
+    """다시 쓰게 할 문제: 형식만의 문제(COSMETIC)를 뺀 나머지 (사실·분량·말투·구성)."""
+    return [x for x in issues if not any(w in x for w in COSMETIC)]
+
+
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _FORMAL = re.compile(r"(습니다|습니까|했다|한다|이다|된다)[.!?]")
 _MARKED = re.compile(r"==(.+?)==")
@@ -405,10 +414,10 @@ def make_feature_graph(deps: FeatureDeps | None = None):
             parts.append(f"[소제목 {i}]\n{sec.candidate.brief(1500)}")
         user = f"오늘: {s['now']:%Y-%m-%d}\n\n" + "\n\n".join(parts)
         rounds = s.get("write_rounds", 0) + 1
-        if s.get("draft") and s.get("draft_issues"):
+        if s.get("draft") and must_fix(s.get("draft_issues", [])):
             user += (f"\n\n[앞서 쓴 초안]\n{s['draft'].model_dump_json(indent=1)}"
                      "\n\n[코드 검사가 찾은 문제 — 반드시 고칠 것. 분량은 원문의 사실을 더 옮겨서 채우세요]\n"
-                     + "\n".join(s["draft_issues"]))
+                     + "\n".join(must_fix(s["draft_issues"])))
         draft: FeatureDraft = deps.write_llm(prompts.FEATURE_WRITE, user, FeatureDraft)
         call = {"node": "write", "round": rounds, "system": prompts.FEATURE_WRITE, "user": user,
                 "response": draft.model_dump(mode="json")}
@@ -416,13 +425,15 @@ def make_feature_graph(deps: FeatureDeps | None = None):
         letter = assemble(draft, th)
         chars = sum(len(p) for sd in draft.sections for p in sd.paragraphs) + sum(len(p) for p in draft.intro)
         lines = [f"④ write      {rounds}회차 '{draft.title}' · 소제목 {len(letter.sections)}개 · 본문 {chars}자"
-                 f" · 한마디 '{draft.phrase.korean}' · 코드 검사 문제 {len(issues)}건"]
-        lines += [f"     ! {x}" for x in issues]
+                 f" · 한마디 '{draft.phrase.korean}' · 코드 검사 문제 {len(issues)}건"
+                 f" (다시 쓸 문제 {len(must_fix(issues))}건)"]
+        fix = must_fix(issues)
+        lines += [f"     ! {x}" if x in fix else f"     · {x} (기록만)" for x in issues]
         return {"draft": draft, "letter": letter, "draft_issues": issues, "write_rounds": rounds,
                 "llm_calls": [call], "log": lines}
 
     def after_write(s: FeatureState) -> str:
-        return "write" if s["draft_issues"] and s["write_rounds"] < MAX_ROUNDS else "judge"
+        return "write" if must_fix(s["draft_issues"]) and s["write_rounds"] < MAX_ROUNDS else "judge"
 
     def judge(s: FeatureState) -> FeatureState:
         """다른 모델이 소제목마다 재료 원문과 대조해 판정만 한다(한 번의 호출). 탈락은 1회차면 다시 쓰고, 2회차면 버린다."""

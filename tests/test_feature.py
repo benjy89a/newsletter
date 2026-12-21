@@ -286,3 +286,23 @@ def test_empty_or_unsupported_for_you_is_caught():
     assert "'여행자에게' 한 줄(for_you)이 비어 있음" in write.seen[1]                    # 코드 검사 → 다시 쓰기
     assert any(v["section"] == 1 and not v["ok"] for v in result["verdicts"])           # 근거 없는 사실 → 판정 탈락
     assert result["letter"].sections[1].for_you == "저녁에 가면 불빛을 제대로 볼 수 있어요."
+
+
+# ── 형식만의 문제는 기록만 (다시 쓰기를 부르지 않는다)
+def test_highlight_only_issue_does_not_trigger_rewrite():
+    d = draft()
+    for sec in d.sections:
+        sec.paragraphs[1] = sec.paragraphs[1].replace("==", "")          # 형광펜만 빠진 초안
+    write = Script([d])
+    result = run_feature(NOW, deps(write))
+    assert result["write_rounds"] == 1 and len(write.seen) == 1
+    assert result["draft_issues"] and all("형광펜" in x for x in result["draft_issues"])   # 기록은 남는다
+    assert any("(기록만)" in x for x in result["log"])
+
+
+def test_rewrite_prompt_lists_only_issues_to_fix():
+    d = draft()
+    d.sections[0].paragraphs = ["드론 999대가 떠요. " + "밤" * 160, "빛" * 160]   # 근거 없는 숫자 + 형광펜 없음
+    write = Script([d, draft()])
+    run_feature(NOW, deps(write))
+    assert "999" in write.seen[1] and "형광펜" not in write.seen[1].split("[코드 검사가 찾은 문제")[1]
