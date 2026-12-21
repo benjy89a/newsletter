@@ -1,0 +1,28 @@
+{
+ "_설명": "2026-12-21 KOPIS 대중음악 목록(398건)의 정답표. Claude가 30팀 목록·출연진·주최를 보고 붙였다. 사용자 검토 전. kpop에 없는 공연은 모두 false(30팀도 K-pop 페스티벌·쇼케이스도 아님).",
+ "kpop": {
+  "PF308937": "MONSTA X KIHYUN FAN PARTY, KIKI TOWN: CHRISTMAS TO YOO — MONSTA X 기현 팬파티",
+  "PF308489": "Stray Kids World Tour: RUN IT SEOUL SPECIAL — Stray Kids",
+  "PF308455": "KAI B-day PARTY: 곰일파티 2 — EXO 카이 (출연 김종인, SM)",
+  "PF308030": "TAEYEON CONCERT: F.L.Y. [서울] — 소녀시대 태연",
+  "PF307931": "SUPER JUNIOR-D&E LIVE TOUR D&ESTIVAL: The 15/15 [인천] — 슈퍼주니어 유닛 D&E",
+  "PF307656": "EXO-KASE Fancon Tour: SILENT CITY [서울] — EXO 유닛 카이·세훈 (출연 김종인·오세훈, SM)",
+  "PF307629": "마마무 WORLD TOUR: 4WARD FINALE in SEOUL — 마마무",
+  "PF307297": "THE BOYZ CONCERT: ZENERATION Ⅲ — THE BOYZ",
+  "PF306065": "Tiffany Young: Edge of Calm Tour [서울] — 소녀시대 티파니"
+ },
+ "not_kpop_checked": {
+  "PF308976": "META FES VOL.65 — META FES: 주최 META WAVE, 출연 없음 → 아이돌 페스티벌 근거 없음",
+  "PF307142": "META FES VOL.64 — META FES: 위와 같음",
+  "PF308558": "HANIL FES Vol.9 — HANIL FES: 주최 The BOUND(소규모 공연 기획), 출연 없음 → 근거 없음",
+  "PF308235": "부산원먼스페스티벌: 우리동네문화살롱페스타 9th, 모스힐 단독공연: One Last Doomsday! — 부산 소공연장 연합 인디 페스티벌",
+  "PF307984": "웬즈데이 정규 1집, 최초의 사랑 프리뷰 쇼케이스: Blooming Archive [춘천] — 웬즈데이: 밴드 쇼케이스(출연 정의정)",
+  "PF307402": "언플러그드 & 우주파 : 대동단결 페스타 [제주] — 언플러그드 & 우주파 페스타: 어쿠스틱·인디",
+  "PF306105": "X-MAS SUDDENLY FESTA [인천] — 크리스마스 페스타, 출연 없음",
+  "PF306100": "팬텀싱어 페스티벌 [인천] — 팬텀싱어: 크로스오버 성악",
+  "PF304482": "썸띵 뉴 뮤직 페스티벌 [수원] — 썸띵 뉴 뮤직 페스티벌: 출연 없음",
+  "PF298787": "원웨이 페스티벌 — 원웨이 페스티벌: 뮤지컬 배우(김소향)",
+  "PF298256": "대구 힙합 페스티벌 — 힙합 페스티벌",
+  "PF304828": "THE Dreamers K-POP STORY CONCERT — 제목에 K-POP이 있지만 30팀 아님 (12-21 사용자 결정으로 제외)"
+ }
+}

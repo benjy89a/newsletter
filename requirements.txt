@@ -1,0 +1,9 @@
+# 한·대만 번체 여행 뉴스레터 에이전트
+langgraph>=1.2
+openai>=2.0                      # OpenAI와 Gemini(OpenAI 호환 주소)를 같은 SDK로 부른다
+pydantic>=2.14
+requests>=2.34
+feedparser>=6.0
+python-dotenv
+opencc-python-reimplemented      # 간체 → 대만 번체(s2twp)
+pytest
